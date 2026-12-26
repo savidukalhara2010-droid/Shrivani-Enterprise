@@ -1,15 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#11110f">
-<meta name="description" content="Srivanai Enterprise - modern gates, window grills, balcony railings, stair railings and decorative ironwork.">
+<meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="#11110f" name="theme-color"/>
+<meta content="Srivanai Enterprise - modern gates, window grills, balcony railings, stair railings and decorative ironwork." name="description"/>
 <title>Srivanai Enterprise | Crafted in Steel</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Sinhala:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{--bg:#11110f;--panel:#191916;--cream:#f4f0e8;--muted:#aaa69d;--gold:#c7a66a;--line:#ffffff20;--white:#fff}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:"DM Sans",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
+:root{--bg:#11110f;--panel:#191916;--cream:#f4f0e8;--muted:#aaa69d;--gold:#c7a66a;--line:#ffffff20;--white:#fff;--danger:#d9534f}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:"IBM Plex Sans",sans-serif}html[lang="si"] body{font-family:"Noto Sans Sinhala","IBM Plex Sans",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
 .topline{height:4px;background:linear-gradient(90deg,#8f7040,var(--gold),#e8d6ad)}
 header{position:sticky;top:0;z-index:20;background:#11110feF;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .nav{max-width:1240px;margin:auto;padding:17px 28px;display:flex;align-items:center;justify-content:space-between;gap:24px}
@@ -21,77 +22,255 @@ nav{display:flex;align-items:center;gap:29px}nav a{font-size:12px;letter-spacing
 .hero:after{content:"";position:absolute;inset:auto 0 0;height:120px;background:linear-gradient(transparent,var(--bg))}
 .hero-inner{width:min(1240px,100%);margin:auto;padding:105px 28px;position:relative;z-index:1}
 .kicker{color:var(--gold);font-size:11px;font-weight:700;letter-spacing:4px;text-transform:uppercase;display:flex;align-items:center;gap:12px}.kicker:before{content:"";width:38px;height:1px;background:var(--gold)}
-h1,h2,h3{font-family:"Playfair Display",serif;font-weight:500}h1{font-size:clamp(48px,7vw,88px);line-height:1.02;max-width:760px;margin:25px 0 20px;letter-spacing:-2px}h1 em{font-style:normal;color:var(--gold)}
-.hero p{max-width:530px;color:#d0cbc2;font-size:16px;line-height:1.8;margin:0 0 32px}.hero-actions{display:flex;gap:14px;flex-wrap:wrap}.btn-outline{border:1px solid #ffffff80;padding:13px 19px;font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700}
+h1,h2,h3{font-family:inherit;font-weight:600}h1{font-size:clamp(48px,7vw,88px);line-height:1.02;max-width:760px;margin:25px 0 20px;letter-spacing:-2px}h1 em{font-style:normal;color:var(--gold)}
+.hero p{max-width:530px;color:#d0cbc2;font-size:16px;line-height:1.8;margin:0 0 32px}.hero-actions{display:flex;gap:14px;flex-wrap:wrap}.btn-outline{border:1px solid #ffffff80;padding:13px 19px;font-size:12px;text-transform:uppercase;letter-spacing:1px;font-weight:700;background:transparent;color:var(--cream);cursor:pointer}
 .hero-note{position:absolute;right:5%;bottom:85px;z-index:2;border-left:1px solid var(--gold);padding:5px 0 5px 17px;color:#e5ded2;font-size:11px;letter-spacing:2px;text-transform:uppercase}
 .wrap{max-width:1240px;margin:auto;padding:100px 28px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:38px}.section-head .kicker{margin-bottom:15px}.section-head h2{font-size:clamp(36px,5vw,55px);margin:0;line-height:1.08}.section-head p{max-width:400px;color:var(--muted);line-height:1.8;font-size:14px}
 .services{display:grid;grid-template-columns:repeat(5,1fr);gap:13px}.service{position:relative;min-height:300px;overflow:hidden;background:#25241f}.service img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .7s;filter:brightness(.76)}.service:hover img{transform:scale(1.06);filter:brightness(.9)}.service:after{content:"";position:absolute;inset:25% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.9))}.service-info{position:absolute;z-index:1;bottom:22px;left:20px;right:15px}.service-info span{font-size:9px;color:var(--gold);letter-spacing:2px;text-transform:uppercase}.service-info h3{font-size:23px;margin:8px 0 0}
-.about{background:#eae4d8;color:#171612}.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:75px;align-items:center}.about-image{height:540px;position:relative}.about-image img{width:100%;height:100%;object-fit:cover}.about-image:after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid #b3945e;z-index:0}.about-image img{position:relative;z-index:1}.about-copy .kicker{color:#8d6d3d}.about-copy h2{font-size:clamp(38px,5vw,58px);line-height:1.1;margin:18px 0}.about-copy p{color:#5c584f;line-height:1.9;font-size:14px}.stats{display:flex;gap:35px;margin-top:32px;border-top:1px solid #c9c0b2;padding-top:24px}.stat strong{display:block;font:500 30px "Playfair Display";color:#8b6c3b}.stat span{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#625d53}
+.about{background:#eae4d8;color:#171612}.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:75px;align-items:center}.about-image{height:540px;position:relative}.about-image img{width:100%;height:100%;object-fit:cover}.about-image:after{content:"";position:absolute;inset:18px -18px -18px 18px;border:1px solid #b3945e;z-index:0}.about-image img{position:relative;z-index:1}.about-copy .kicker{color:#8d6d3d}.about-copy h2{font-size:clamp(38px,5vw,58px);line-height:1.1;margin:18px 0}.about-copy p{color:#5c584f;line-height:1.9;font-size:14px}.stats{display:flex;gap:35px;margin-top:32px;border-top:1px solid #c9c0b2;padding-top:24px}.stat strong{display:block;font:600 30px "IBM Plex Sans",sans-serif;color:#8b6c3b}.stat span{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#625d53}
 .portfolio{background:#171714}.filters{display:flex;gap:9px;flex-wrap:wrap;margin:0 0 28px}.filter{background:transparent;border:1px solid var(--line);color:#d4cfc5;padding:10px 15px;font-size:11px;letter-spacing:.7px;cursor:pointer}.filter.active,.filter:hover{background:var(--gold);border-color:var(--gold);color:#171510}
 .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.project{position:relative;aspect-ratio:1.25;overflow:hidden;background:#282720}.project img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.project:hover img{transform:scale(1.05)}.project .caption{position:absolute;bottom:0;left:0;right:0;padding:40px 18px 17px;background:linear-gradient(transparent,#000c)}.caption small{color:var(--gold);font-size:9px;letter-spacing:2px;text-transform:uppercase}.caption h3{font-size:21px;margin:5px 0 0}.empty{grid-column:1/-1;border:1px dashed #ffffff40;padding:40px;text-align:center;color:var(--muted)}
-.upload-panel{margin-top:35px;border:1px solid var(--line);padding:25px;background:#11110f}.upload-panel h3{font-size:25px;margin:0 0 7px}.upload-panel p{font-size:12px;color:var(--muted);line-height:1.6}.upload-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.upload-controls select,.upload-controls input{background:#22221e;border:1px solid #ffffff30;color:white;padding:12px;min-height:43px}.upload-controls input{max-width:260px}.upload-controls button{background:var(--gold);border:0;padding:13px 18px;font-weight:700;cursor:pointer}.status{font-size:12px;color:var(--gold);margin-top:12px}
-.contact{background:#0d0d0b;padding:85px 28px;text-align:center;border-top:1px solid var(--line)}.contact .kicker{justify-content:center}.contact h2{font-size:clamp(38px,5vw,58px);margin:18px 0}.contact p{color:var(--muted);font-size:14px}.contact-number{display:block;color:var(--gold);font:500 clamp(28px,4vw,42px) "Playfair Display";margin:22px 0}.contact-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
-footer{border-top:1px solid var(--line);padding:22px 28px;color:#77756d;font-size:10px;letter-spacing:1px}.footer-inner{max-width:1240px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.del-btn{position:absolute;top:10px;right:10px;background:rgba(217,83,79,.92);color:#fff;border:0;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;z-index:3;display:none}
+body.is-admin .del-btn{display:block}
+.upload-panel{margin-top:35px;border:1px solid var(--gold);padding:25px;background:#11110f;display:none}
+body.is-admin .upload-panel{display:block}
+.upload-panel h3{font-size:25px;margin:0 0 7px;color:var(--gold)}.upload-panel p{font-size:12px;color:var(--muted);line-height:1.6}
+.upload-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}.upload-controls select,.upload-controls input{background:#22221e;border:1px solid #ffffff30;color:white;padding:12px;min-height:43px}.upload-controls input[type="text"]{min-width:200px;max-width:260px}.upload-controls button{background:var(--gold);color:#111;border:0;padding:13px 18px;font-weight:700;cursor:pointer}.status{font-size:12px;color:var(--gold);margin-top:12px}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.85);z-index:100;align-items:center;justify-content:center;padding:20px}
+.modal-backdrop.open{display:flex}
+.modal-box{background:var(--panel);border:1px solid var(--gold);padding:32px;width:100%;max-width:400px;position:relative}
+.modal-close{position:absolute;top:14px;right:16px;background:none;border:0;color:var(--muted);font-size:22px;cursor:pointer}
+.modal-box h3{margin:0 0 6px;color:var(--gold);font-size:24px}
+.modal-box p{margin:0 0 20px;font-size:12px;color:var(--muted)}
+.modal-box input{width:100%;background:#11110f;border:1px solid var(--line);color:var(--white);padding:12px;margin-bottom:12px;font-size:14px}
+.modal-box .btn{width:100%;margin-top:6px}
+.admin-badge{font-size:10px;background:var(--gold);color:#111;padding:2px 7px;font-weight:700;letter-spacing:1px;text-transform:uppercase;display:none;vertical-align:middle}
+body.is-admin .admin-badge{display:inline-block}
+.contact{background:#0d0d0b;padding:85px 28px;text-align:center;border-top:1px solid var(--line)}.contact .kicker{justify-content:center}.contact h2{font-size:clamp(38px,5vw,58px);margin:18px 0}.contact p{color:var(--muted);font-size:14px}.contact-number{display:block;color:var(--gold);font:600 clamp(28px,4vw,42px) "IBM Plex Sans",sans-serif;margin:22px 0}.contact-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+footer{border-top:1px solid var(--line);padding:22px 28px;color:#77756d;font-size:10px;letter-spacing:1px}.footer-inner{max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.footer-admin-btn{background:none;border:1px solid var(--line);color:#aaa69d;padding:5px 10px;font-size:10px;cursor:pointer;letter-spacing:1px;text-transform:uppercase}
+.footer-admin-btn:hover{border-color:var(--gold);color:var(--gold)}
 @media(max-width:950px){.services{grid-template-columns:repeat(3,1fr)}.service{min-height:260px}.about-grid{gap:40px}.hero{min-height:620px}}
-@media(max-width:680px){.nav{padding:14px 18px}.menu{display:block}nav{display:none;position:absolute;top:65px;left:0;right:0;background:#11110f;padding:22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.nav-cta{display:none}.hero{min-height:620px;background-position:60% center}.hero-inner{padding:90px 20px}.hero-note{display:none}.wrap{padding:70px 19px}.section-head{display:block}.section-head p{margin-top:16px}.services{grid-template-columns:repeat(2,1fr);gap:9px}.service{min-height:220px}.service-info{left:13px;bottom:15px}.service-info h3{font-size:18px}.about-grid{grid-template-columns:1fr}.about-image{height:340px;margin-right:14px}.stats{gap:18px}.stat strong{font-size:25px}.gallery{grid-template-columns:repeat(2,1fr);gap:8px}.project{aspect-ratio:1}.caption h3{font-size:16px}.upload-controls{align-items:stretch;flex-direction:column}.upload-controls input{max-width:none}.contact{padding:70px 18px}}
+@media(max-width:680px){.nav{padding:14px 18px;flex-wrap:wrap}.menu{display:block}nav{display:none;position:absolute;top:65px;left:0;right:0;background:#11110f;padding:22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}nav.open{display:flex}.nav-cta{display:none}.hero{min-height:620px;background-position:60% center}.hero-inner{padding:90px 20px}.hero-note{display:none}.wrap{padding:70px 19px}.section-head{display:block}.section-head p{margin-top:16px}.services{grid-template-columns:repeat(2,1fr);gap:9px}.service{min-height:220px}.service-info{left:13px;bottom:15px}.service-info h3{font-size:18px}.about-grid{grid-template-columns:1fr}.about-image{height:340px;margin-right:14px}.stats{gap:18px}.stat strong{font-size:25px}.gallery{grid-template-columns:repeat(2,1fr);gap:8px}.project{aspect-ratio:1}.caption h3{font-size:16px}.upload-controls{align-items:stretch;flex-direction:column}.upload-controls input{max-width:none}.contact{padding:70px 18px}}
+.lang-btn{background:transparent;color:var(--gold);border:1px solid var(--gold);padding:11px 14px;font-size:11px;font-weight:700;letter-spacing:1px;cursor:pointer;white-space:nowrap}.lang-btn:hover{background:var(--gold);color:#171510}@media(max-width:680px){.lang-btn{margin-left:auto;padding:9px 12px}.nav{flex-wrap:wrap}}
 </style>
 </head>
 <body>
 <div class="topline"></div>
 <header><div class="nav">
-<a class="logo" href="#home">SRIVANAI <b>ENTERPRISE</b><small>CRAFTED IN STEEL</small></a>
-<button class="menu" id="menuBtn" aria-label="Open menu">MENU</button>
-<nav id="nav"><a href="#home">Home</a><a href="#services">Services</a><a href="#about">Our Story</a><a href="#work">Projects</a><a href="#contact">Contact</a></nav>
-<a class="nav-cta" href="tel:+94774718796">Call Us&nbsp; ↗</a>
+<a class="logo" href="#home">SRIVANAI <b>ENTERPRISE</b> <span class="admin-badge">ADMIN</span><small>CRAFTED IN STEEL</small></a>
+<button aria-label="Open menu" class="menu" data-si="මෙනුව" id="menuBtn">MENU</button>
+<nav id="nav"><a data-si="මුල් පිටුව" href="#home">Home</a><a data-si="සේවාවන්" href="#services">Services</a><a data-si="අප ගැන" href="#about">Our Story</a><a data-si="අපගේ වැඩ" href="#work">Projects</a><a data-si="සම්බන්ධ වන්න" href="#contact">Contact</a></nav>
+<a class="nav-cta" data-si="අප අමතන්න ↗" href="tel:+94774718796">Call Us&nbsp; ↗</a><button aria-label="Change language" class="lang-btn" id="langBtn" type="button">සිංහල</button>
 </div></header>
 <main>
 <section class="hero" id="home"><div class="hero-inner">
-<div class="kicker">Bespoke Ironwork · Sri Lanka</div>
-<h1>Strength shaped<br>into <em>beautiful</em><br>design.</h1>
-<p>Thoughtfully crafted gates, grills and railings that bring lasting character, security and style to your space.</p>
-<div class="hero-actions"><a class="btn" href="#work">Explore Our Work&nbsp; ↗</a><a class="btn-outline" href="#contact">Request an Enquiry</a></div>
-</div><div class="hero-note">Precision · Craft · Durability</div></section>
-
-<section class="wrap" id="services"><div class="section-head"><div><div class="kicker">What we create</div><h2>Made for your<br>kind of space.</h2></div><p>From a welcoming entrance to the finishing details inside your home, discover ironwork designed around your needs.</p></div>
+<div class="kicker" data-si="ශ්‍රී ලංකාවේ නිමැවෙන විශේෂ යකඩ නිර්මාණ">Bespoke Ironwork · Sri Lanka</div>
+<h1 data-si-html="ශක්තියට හැඩයක්&lt;br&gt;එක්වූ &lt;em&gt;අලංකාර&lt;/em&gt;&lt;br&gt;නිමාවක්.">Strength shaped<br/>into <em>beautiful</em><br/>design.</h1>
+<p data-si="ඔබගේ නිවසට අලංකාරය, ආරක්ෂාව සහ කල්පැවැත්ම එක් කරන ගේට්ටු, ග්‍රිල් සහ අත්වැට නිර්මාණ.">Thoughtfully crafted gates, grills and railings that bring lasting character, security and style to your space.</p>
+<div class="hero-actions"><a class="btn" data-si="අපගේ වැඩ බලන්න ↗" href="#work">Explore Our Work&nbsp; ↗</a><a class="btn-outline" data-si="විමසීමක් කරන්න" href="#contact">Request an Enquiry</a></div>
+</div><div class="hero-note" data-si="නිරවද්‍යතාව · දක්ෂ නිමාව · කල්පැවැත්ම">Precision · Craft · Durability</div></section>
+<section class="wrap" id="services"><div class="section-head"><div><div class="kicker" data-si="අප නිර්මාණය කරන දේ">What we create</div><h2>Made for your<br/>kind of space.</h2></div><p data-si="නිවසේ පිවිසුමේ සිට ඇතුළත අලංකාර විස්තර දක්වා, ඔබගේ අවශ්‍යතාවයට ගැළපෙන යකඩ නිර්මාණ තෝරාගන්න.">From a welcoming entrance to the finishing details inside your home, discover ironwork designed around your needs.</p></div>
 <div class="services">
-<a class="service" href="#work"><img loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=85" alt="Modern home entrance"><div class="service-info"><span>01 / Entrance</span><h3>Modern Gates</h3></div></a>
-<a class="service" href="#work"><img loading="lazy" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=85" alt="Modern architectural windows"><div class="service-info"><span>02 / Windows</span><h3>Window Grills</h3></div></a>
-<a class="service" href="#work"><img loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=800&q=85" alt="Contemporary balcony"><div class="service-info"><span>03 / Outdoor</span><h3>Balcony Railings</h3></div></a>
-<a class="service" href="#work"><img loading="lazy" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=85" alt="Contemporary interior staircase"><div class="service-info"><span>04 / Interior</span><h3>Stair Railings</h3></div></a>
-<a class="service" href="#work"><img loading="lazy" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=800&q=85" alt="Architectural decorative details"><div class="service-info"><span>05 / Details</span><h3>Decorative Gates</h3></div></a>
+<a class="service" href="#work"><img alt="Modern home entrance" loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=800&amp;q=85"/><div class="service-info"><span data-si="01 / පිවිසුම">01 / Entrance</span><h3 data-si="නවීන ගේට්ටු">Modern Gates</h3></div></a>
+<a class="service" href="#work"><img alt="Modern architectural windows" loading="lazy" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=800&amp;q=85"/><div class="service-info"><span data-si="02 / ජනෙල්">02 / Windows</span><h3 data-si="ජනෙල් ග්‍රිල්">Window Grills</h3></div></a>
+<a class="service" href="#work"><img alt="Contemporary balcony" loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=800&amp;q=85"/><div class="service-info"><span data-si="03 / පිටත">03 / Outdoor</span><h3 data-si="බැල්කනි අත්වැට">Balcony Railings</h3></div></a>
+<a class="service" href="#work"><img alt="Contemporary interior staircase" loading="lazy" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=800&amp;q=85"/><div class="service-info"><span data-si="04 / ඇතුළත">04 / Interior</span><h3 data-si="පඩිපෙළ අත්වැට">Stair Railings</h3></div></a>
+<a class="service" href="#work"><img alt="Architectural decorative details" loading="lazy" src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&amp;fit=crop&amp;w=800&amp;q=85"/><div class="service-info"><span data-si="05 / විශේෂ">05 / Details</span><h3 data-si="අලංකාර ගේට්ටු">Decorative Gates</h3></div></a>
 </div></section>
-
 <section class="about"><div class="wrap about-grid" id="about">
-<div class="about-image"><img loading="lazy" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1100&q=85" alt="Contemporary home architecture"></div>
-<div class="about-copy"><div class="kicker">The Srivanai approach</div><h2>Good design.<br>Honest workmanship.</h2><p>At Srivanai Enterprise, we believe ironwork should do more than serve a purpose. It should complement your home, reflect your taste and stand strong through everyday life.</p><p>Explore our work and speak with us about a design made for your space.</p><div class="stats"><div class="stat"><strong>01</strong><span>Personalised designs</span></div><div class="stat"><strong>02</strong><span>Quality focused</span></div><div class="stat"><strong>03</strong><span>Customer care</span></div></div></div>
+<div class="about-image"><img alt="Contemporary home architecture" loading="lazy" src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&amp;fit=crop&amp;w=1100&amp;q=85"/></div>
+<div class="about-copy"><div class="kicker" data-si="ශ්‍රිවාණි එන්ටර්ප්‍රයිසස් ප්‍රවේශය">The Srivanai approach</div><h2>Good design.<br/>Honest workmanship.</h2><p data-si="ශ්‍රිවාණි එන්ටර්ප්‍රයිසස්හි අපගේ විශ්වාසය වන්නේ යකඩ වැඩ ප්‍රයෝජනවත් වීම පමණක් නොව, ඔබගේ නිවසේ පෙනුමට ගැළපී, ඔබගේ රුචිය පෙන්වා, දිගුකාලීනව ශක්තිමත්ව පැවතිය යුතු බවයි.">At Srivanai Enterprise, we believe ironwork should do more than serve a purpose. It should complement your home, reflect your taste and stand strong through everyday life.</p><p data-si="අපගේ නිර්මාණ නරඹා, ඔබගේ ස්ථානයට ගැළපෙන සැලසුමක් ගැන අප සමඟ කතා කරන්න.">Explore our work and speak with us about a design made for your space.</p><div class="stats"><div class="stat"><strong>01</strong><span data-si="ඔබට ගැළපෙන සැලසුම්">Personalised designs</span></div><div class="stat"><strong>02</strong><span data-si="ගුණාත්මකභාවයට මුල්තැන">Quality focused</span></div><div class="stat"><strong>03</strong><span data-si="පාරිභෝගික සැලකිල්ල">Customer care</span></div></div></div>
 </div></section>
-
-<section class="portfolio" id="work"><div class="wrap"><div class="section-head"><div><div class="kicker">Selected work</div><h2>Details that make<br>a difference.</h2></div><p>Browse our ironwork gallery. Add your own completed project photos below to make this portfolio truly yours.</p></div>
-<div class="filters" id="filters"><button class="filter active" data-filter="All">All Projects</button><button class="filter" data-filter="Modern Gates">Modern Gates</button><button class="filter" data-filter="Window Grills">Window Grills</button><button class="filter" data-filter="Balcony Railings">Balcony Railings</button><button class="filter" data-filter="Stair Railings">Stair Railings</button><button class="filter" data-filter="Decorative Gates">Decorative Gates</button></div>
+<section class="portfolio" id="work"><div class="wrap"><div class="section-head"><div><div class="kicker" data-si="තෝරාගත් නිර්මාණ">Selected work</div><h2>Details that make<br/>a difference.</h2></div><p data-si="අපගේ යකඩ වැඩ ගැලරිය නරඹන්න. Admin Login වී නව ඡායාරූප Online ගැලරියට එක් කරන්න.">Browse our ironwork gallery. Sign in as Admin to publish completed project photos online.</p></div>
+<div class="filters" id="filters"><button class="filter active" data-filter="All" data-si="සියලුම වැඩ">All Projects</button><button class="filter" data-filter="Modern Gates" data-si="නවීන ගේට්ටු">Modern Gates</button><button class="filter" data-filter="Window Grills" data-si="ජනෙල් ග්‍රිල්">Window Grills</button><button class="filter" data-filter="Balcony Railings" data-si="බැල්කනි අත්වැට">Balcony Railings</button><button class="filter" data-filter="Stair Railings" data-si="පඩිපෙළ අත්වැට">Stair Railings</button><button class="filter" data-filter="Decorative Gates" data-si="අලංකාර ගේට්ටු">Decorative Gates</button></div>
 <div class="gallery" id="gallery">
-<div class="project" data-category="Modern Gates"><img loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=85" alt="Modern entrance inspiration"><div class="caption"><small>Inspiration · Gates</small><h3>Modern Entrance</h3></div></div>
-<div class="project" data-category="Window Grills"><img loading="lazy" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=900&q=85" alt="Window design inspiration"><div class="caption"><small>Inspiration · Windows</small><h3>Clean Lines</h3></div></div>
-<div class="project" data-category="Balcony Railings"><img loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=900&q=85" alt="Balcony design inspiration"><div class="caption"><small>Inspiration · Balcony</small><h3>Open Living</h3></div></div>
+<div class="project" data-category="Modern Gates"><img alt="Modern entrance inspiration" loading="lazy" src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&amp;fit=crop&amp;w=900&amp;q=85"/><div class="caption"><small data-si="ආදර්ශ නිර්මාණ · ගේට්ටු">Inspiration · Gates</small><h3 data-si="නවීන පිවිසුම">Modern Entrance</h3></div></div>
+<div class="project" data-category="Window Grills"><img alt="Window design inspiration" loading="lazy" src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&amp;fit=crop&amp;w=900&amp;q=85"/><div class="caption"><small data-si="ආදර්ශ නිර්මාණ · ජනෙල්">Inspiration · Windows</small><h3 data-si="සරල අලංකාරය">Clean Lines</h3></div></div>
+<div class="project" data-category="Balcony Railings"><img alt="Balcony design inspiration" loading="lazy" src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&amp;fit=crop&amp;w=900&amp;q=85"/><div class="caption"><small data-si="ආදර්ශ නිර්මාණ · බැල්කනි">Inspiration · Balcony</small><h3 data-si="විවෘත අවකාශය">Open Living</h3></div></div>
 </div>
-<div class="upload-panel"><h3>Update your project gallery</h3><p>Select a category and add a photo of your completed work. Photos are saved in this browser on this device. This is a local preview feature, not a public online admin system.</p>
-<div class="upload-controls"><select id="category"><option>Modern Gates</option><option>Window Grills</option><option>Balcony Railings</option><option>Stair Railings</option><option>Decorative Gates</option></select><input id="photo" type="file" accept="image/*"><button id="upload">ADD PROJECT PHOTO +</button></div><div class="status" id="status" role="status"></div>
+<div class="upload-panel" id="adminPanel"><h3 data-si="Admin පාලක පුවරුව - වැඩ ගැලරිය යාවත්කාලීන කරන්න">Admin Panel - Update project gallery</h3><p data-si="කාණ්ඩයක් තෝරා ඔබ නිම කළ වැඩක ඡායාරූපයක් එක් කරන්න. ඡායාරූප Supabase හරහා Online සුරැකේ.">Select a category and add a photo of your completed work. Photos are uploaded to Supabase and visible online to all visitors.</p>
+<div class="upload-controls"><select id="category"><option value="Modern Gates" data-si="නවීන ගේට්ටු">Modern Gates</option><option value="Window Grills" data-si="ජනෙල් ග්‍රිල්">Window Grills</option><option value="Balcony Railings" data-si="බැල්කනි අත්වැට">Balcony Railings</option><option value="Stair Railings" data-si="පඩිපෙළ අත්වැට">Stair Railings</option><option value="Decorative Gates" data-si="අලංකාර ගේට්ටු">Decorative Gates</option></select><input id="projectTitle" placeholder="Project Title (optional)" type="text"/><input accept="image/*" id="photo" type="file"/><button data-si="වැඩක ඡායාරූපයක් එක් කරන්න +" id="upload">ADD PROJECT PHOTO +</button><button id="logoutBtn" style="background:#333;color:#fff" type="button">LOGOUT</button></div><div class="status" id="status" role="status"></div>
 </div></div></section>
-
-<section class="contact" id="contact"><div class="kicker">Start a conversation</div><h2>Have a project in mind?</h2><p>Tell us what you are looking for. We would be happy to hear from you.</p><a class="contact-number" href="tel:+94774718796">+94 77 471 8796</a><div class="contact-actions"><a class="btn" href="https://wa.me/94774718796" target="_blank" rel="noopener">WhatsApp Us ↗</a><a class="btn-outline" href="tel:+94774718796">Call Srivanai Enterprise</a></div></section>
+<section class="contact" id="contact"><div class="kicker" data-si="අප සමඟ කතා කරන්න">Start a conversation</div><h2 data-si="ඔබට වැඩක් කරගැනීමට අදහසක් තිබේද?">Have a project in mind?</h2><p data-si="ඔබට අවශ්‍ය දේ අපට කියන්න. ඔබ සමඟ කතා කිරීමට අපි කැමැත්තෙන් සිටිමු.">Tell us what you are looking for. We would be happy to hear from you.</p><a class="contact-number" href="tel:+94774718796">+94 77 471 8796</a><div class="contact-actions"><a class="btn" data-si="WhatsApp හරහා විමසන්න ↗" href="https://wa.me/94774718796" rel="noopener" target="_blank">WhatsApp Us ↗</a><a class="btn-outline" data-si="ශ්‍රිවාණි එන්ටර්ප්‍රයිසස් අමතන්න" href="tel:+94774718796">Call Srivanai Enterprise</a></div></section>
 </main>
-<footer><div class="footer-inner"><span>© <span id="year"></span> SRIVANAI ENTERPRISE</span><span>CRAFTED IN STEEL · BUILT TO LAST</span><span>077 471 8796</span></div></footer>
+<footer><div class="footer-inner"><span>© <span id="year"></span> SRIVANAI ENTERPRISE</span><span data-si="ශක්තිමත් යකඩ නිමාව · දිගුකාලීන භාවිතය">CRAFTED IN STEEL · BUILT TO LAST</span><button class="footer-admin-btn" id="openAdminModalBtn" type="button">Admin Login</button></div></footer>
+
+<div class="modal-backdrop" id="loginModal">
+  <div class="modal-box">
+    <button class="modal-close" id="closeModalBtn" type="button">&times;</button>
+    <h3>Admin Login</h3>
+    <p>Sign in with your Supabase Admin account to upload or delete projects.</p>
+    <form id="loginForm">
+      <input type="email" id="adminEmail" placeholder="Admin Email" required/>
+      <input type="password" id="adminPassword" placeholder="Password" required/>
+      <button type="submit" class="btn" id="loginSubmitBtn">Sign In</button>
+    </form>
+    <div class="status" id="loginStatus"></div>
+  </div>
+</div>
+
 <script>
+const SUPABASE_URL = 'https://uvvxtbfwfnsirpkoaqqh.supabase.co';
+const SUPABASE_ANON_KEY = 'PASTE_YOUR_SB_PUBLISHABLE_KEY_HERE';
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const languageNames={'Modern Gates':'නවීන ගේට්ටු','Window Grills':'ජනෙල් ග්‍රිල්','Balcony Railings':'බැල්කනි අත්වැට','Stair Railings':'පඩිපෙළ අත්වැට','Decorative Gates':'අලංකාර ගේට්ටු'};
+let currentLanguage=localStorage.getItem('srivanai-language')||'en';
+function setLanguage(lang){
+ currentLanguage=lang;localStorage.setItem('srivanai-language',lang);
+ document.documentElement.lang=lang==='si'?'si':'en';
+ document.querySelectorAll('[data-si]').forEach(el=>{
+   if(lang==='si'){if(!el.dataset.enOriginal)el.dataset.enOriginal=el.innerHTML;el.innerHTML=el.dataset.si;}
+   else if(el.dataset.enOriginal!==undefined){el.innerHTML=el.dataset.enOriginal;}
+ });
+ document.querySelectorAll('[data-si-html]').forEach(el=>{
+   if(lang==='si'){if(!el.dataset.enOriginal)el.dataset.enOriginal=el.innerHTML;el.innerHTML=el.dataset.siHtml;}
+   else if(el.dataset.enOriginal!==undefined){el.innerHTML=el.dataset.enOriginal;}
+ });
+ document.querySelectorAll('#category option[data-si]').forEach(o=>o.textContent=lang==='si'?o.dataset.si:o.value);
+ document.querySelectorAll('#filters button').forEach(b=>{if(!b.dataset.enOriginal)b.dataset.enOriginal=b.textContent;if(lang==='si')b.textContent=b.dataset.siLabel||({'All Projects':'සියලුම වැඩ','Modern Gates':'නවීන ගේට්ටු','Window Grills':'ජනෙල් ග්‍රිල්','Balcony Railings':'බැල්කනි අත්වැට','Stair Railings':'පඩිපෙළ අත්වැට','Decorative Gates':'අලංකාර ගේට්ටු'}[b.dataset.filter]||b.dataset.enOriginal);else b.textContent=b.dataset.enOriginal;});
+ document.getElementById('langBtn').textContent=lang==='si'?'English':'සිංහල';
+ document.querySelectorAll('.project[data-category][data-id]').forEach(card=>{
+   const cap=card.querySelector('.caption h3');
+   if(cap && cap.dataset.enOriginal){cap.textContent=lang==='si'?(languageNames[card.dataset.category]||cap.dataset.enOriginal):cap.dataset.enOriginal;}
+ });
+}
+document.getElementById('langBtn').addEventListener('click',()=>setLanguage(currentLanguage==='en'?'si':'en'));
+
 document.getElementById('year').textContent=new Date().getFullYear();
 document.getElementById('menuBtn').addEventListener('click',()=>document.getElementById('nav').classList.toggle('open'));
 document.querySelectorAll('#nav a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open')));
-const gallery=document.getElementById('gallery'),statusEl=document.getElementById('status'),DB='srivanai-premium-gallery',STORE='projects';
-function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open(DB,1);r.onupgradeneeded=()=>r.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-async function allPhotos(){const db=await openDB();return new Promise((res,rej)=>{const r=db.transaction(STORE).objectStore(STORE).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onloadend=()=>db.close()})}
-async function savePhoto(data){const db=await openDB();return new Promise((res,rej)=>{const tx=db.transaction(STORE,'readwrite');tx.objectStore(STORE).add(data);tx.oncomplete=()=>{db.close();res()};tx.onerror=()=>{db.close();rej(tx.error)}})}
-function card(item){const el=document.createElement('article');el.className='project';el.dataset.category=item.category;const img=document.createElement('img');img.src=URL.createObjectURL(item.blob);img.alt=item.category+' project';const cap=document.createElement('div');cap.className='caption';const small=document.createElement('small');small.textContent='Srivanai Enterprise · '+item.category;const h=document.createElement('h3');h.textContent=item.title||'Completed Project';cap.append(small,h);el.append(img,cap);gallery.append(el)}
-async function restore(){try{(await allPhotos()).forEach(card)}catch(e){statusEl.textContent='Could not restore local photos.'}}
-document.getElementById('upload').addEventListener('click',async()=>{const f=document.getElementById('photo').files[0],category=document.getElementById('category').value;if(!f){statusEl.textContent='Please choose a photo.';return}if(!f.type.startsWith('image/')){statusEl.textContent='Please select an image file.';return}statusEl.textContent='Saving photo on this device…';try{const item={category,title:f.name.replace(/\.[^.]+$/,''),blob:f,createdAt:new Date().toISOString()};await savePhoto(item);card(item);statusEl.textContent='Photo added to this browser gallery.';document.getElementById('photo').value=''}catch(e){statusEl.textContent='Browser storage is full or unavailable. Try a smaller image.'}});
-document.getElementById('filters').addEventListener('click',e=>{const b=e.target.closest('button[data-filter]');if(!b)return;document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));const f=b.dataset.filter;document.querySelectorAll('.project').forEach(p=>p.hidden=!(f==='All'||p.dataset.category===f))});
-restore();
+
+const gallery=document.getElementById('gallery'),statusEl=document.getElementById('status');
+const loginModal=document.getElementById('loginModal'),openAdminModalBtn=document.getElementById('openAdminModalBtn');
+
+function updateAdminUI(isAdmin){
+  document.body.classList.toggle('is-admin',isAdmin);
+  openAdminModalBtn.textContent=isAdmin?'Admin Panel':'Admin Login';
+}
+
+openAdminModalBtn.addEventListener('click',()=>{
+  if(document.body.classList.contains('is-admin')){
+    document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'});
+  }else{
+    loginModal.classList.add('open');
+  }
+});
+document.getElementById('closeModalBtn').addEventListener('click',()=>loginModal.classList.remove('open'));
+
+document.getElementById('loginForm').addEventListener('submit',async(e)=>{
+  e.preventDefault();
+  const email=document.getElementById('adminEmail').value.trim();
+  const password=document.getElementById('adminPassword').value;
+  const loginStatus=document.getElementById('loginStatus');
+  loginStatus.textContent='Signing in...';
+  const {error}=await supabaseClient.auth.signInWithPassword({email,password});
+  if(error){loginStatus.textContent='Error: '+error.message;return;}
+  loginStatus.textContent='';
+  loginModal.classList.remove('open');
+  document.getElementById('loginForm').reset();
+  updateAdminUI(true);
+  document.getElementById('adminPanel').scrollIntoView({behavior:'smooth'});
+});
+
+document.getElementById('logoutBtn').addEventListener('click',async()=>{
+  await supabaseClient.auth.signOut();
+  updateAdminUI(false);
+});
+
+async function checkAuth(){
+  if(SUPABASE_ANON_KEY.startsWith('PASTE_'))return;
+  const {data:{session}}=await supabaseClient.auth.getSession();
+  updateAdminUI(!!session);
+}
+
+function renderCard(item){
+  const el=document.createElement('article');
+  el.className='project';
+  el.dataset.category=item.category;
+  el.dataset.id=item.id;
+
+  const delBtn=document.createElement('button');
+  delBtn.className='del-btn';
+  delBtn.textContent='Delete';
+  delBtn.onclick=()=>deleteProject(item.id,item.image_url,el);
+
+  const img=document.createElement('img');
+  img.src=item.image_url;
+  img.alt=item.category+' project';
+  img.loading='lazy';
+
+  const cap=document.createElement('div');
+  cap.className='caption';
+  const small=document.createElement('small');
+  small.textContent='Srivanai Enterprise · '+item.category;
+  const h=document.createElement('h3');
+  const originalTitle=item.title||'Completed Project';
+  h.dataset.enOriginal=originalTitle;
+  h.textContent=currentLanguage==='si'?(languageNames[item.category]||originalTitle):originalTitle;
+  cap.append(small,h);
+  el.append(delBtn,img,cap);
+  gallery.append(el);
+}
+
+async function loadProjects(){
+  if(SUPABASE_ANON_KEY.startsWith('PASTE_'))return;
+  const {data,error}=await supabaseClient.from('projects').select('*').order('created_at',{ascending:true});
+  if(!error && data){data.forEach(renderCard);}
+}
+
+document.getElementById('upload').addEventListener('click',async()=>{
+  const f=document.getElementById('photo').files[0];
+  const category=document.getElementById('category').value;
+  const titleInput=document.getElementById('projectTitle').value.trim();
+
+  if(SUPABASE_ANON_KEY.startsWith('PASTE_')){statusEl.textContent='Add your Supabase publishable key first.';return;}
+  if(!f){statusEl.textContent=currentLanguage==='si'?'කරුණාකර ඡායාරූපයක් තෝරන්න.':'Please choose a photo.';return;}
+  if(!f.type.startsWith('image/')){statusEl.textContent=currentLanguage==='si'?'කරුණාකර රූප ගොනුවක් තෝරන්න.':'Please select an image file.';return;}
+
+  statusEl.textContent=currentLanguage==='si'?'Supabase වෙත ඡායාරූපය උඩුගත කරමින්…':'Uploading photo to Supabase…';
+  const ext=f.name.split('.').pop();
+  const fileName=`${Date.now()}-${Math.random().toString(36).slice(2)}.${ext}`;
+
+  const {error:uploadError}=await supabaseClient.storage.from('project-images').upload(fileName,f);
+  if(uploadError){statusEl.textContent='Upload failed: '+uploadError.message;return;}
+
+  const {data:{publicUrl}}=supabaseClient.storage.from('project-images').getPublicUrl(fileName);
+  const title=titleInput||f.name.replace(/\.[^.]+$/,'');
+  const {data:inserted,error:dbError}=await supabaseClient
+    .from('projects')
+    .insert([{title,category,image_url:publicUrl}])
+    .select()
+    .single();
+
+  if(dbError){statusEl.textContent='Database error: '+dbError.message;return;}
+
+  renderCard(inserted);
+  statusEl.textContent=currentLanguage==='si'?'ඡායාරූපය Online ගැලරියට එක් කළා.':'Photo published to online gallery.';
+  document.getElementById('photo').value='';
+  document.getElementById('projectTitle').value='';
+});
+
+async function deleteProject(id,imageUrl,cardEl){
+  if(!confirm('Delete this project from the online gallery?'))return;
+  const {error}=await supabaseClient.from('projects').delete().eq('id',id);
+  if(error){alert('Delete failed: '+error.message);return;}
+  const fileName=imageUrl.split('/').pop();
+  await supabaseClient.storage.from('project-images').remove([fileName]);
+  cardEl.remove();
+}
+
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-filter]');if(!b)return;
+  document.querySelectorAll('.filter').forEach(x=>x.classList.toggle('active',x===b));
+  const f=b.dataset.filter;
+  document.querySelectorAll('.project').forEach(p=>p.hidden=!(f==='All'||p.dataset.category===f));
+});
+
+setLanguage(currentLanguage);
+checkAuth();
+loadProjects();
 </script>
-</body></html>
+</body>
+</html>
