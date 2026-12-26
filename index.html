@@ -7,7 +7,7 @@
 <title>Srivanai Enterprise | Crafted in Steel</title>
 <link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&amp;family=Noto+Sans+Sinhala:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.1/dist/umd/supabase.min.js"></script>
 <style>
 :root{--bg:#11110f;--panel:#191916;--cream:#f4f0e8;--muted:#aaa69d;--gold:#c7a66a;--line:#ffffff20;--white:#fff;--danger:#d9534f}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:"IBM Plex Sans",sans-serif}html[lang="si"] body{font-family:"Noto Sans Sinhala","IBM Plex Sans",sans-serif}a{color:inherit;text-decoration:none}button{font:inherit}
@@ -180,8 +180,10 @@ document.getElementById('logoutBtn').addEventListener('click',async()=>{
 });
 
 async function checkAuth(){
-  const {data:{session}}=await supabaseClient.auth.getSession();
-  updateAdminUI(!!session);
+  try{
+    const {data:{session}}=await supabaseClient.auth.getSession();
+    updateAdminUI(!!session);
+  }catch(_){}
 }
 
 function renderCard(item){
@@ -214,8 +216,10 @@ function renderCard(item){
 }
 
 async function loadProjects(){
-  const {data,error}=await supabaseClient.from('projects').select('*').order('created_at',{ascending:true});
-  if(!error && data){data.forEach(renderCard);}
+  try{
+    const {data,error}=await supabaseClient.from('projects').select('*').order('created_at',{ascending:true});
+    if(!error && data){data.forEach(renderCard);}
+  }catch(_){}
 }
 
 document.getElementById('upload').addEventListener('click',async()=>{
