@@ -112,7 +112,7 @@ footer{border-top:1px solid var(--line);padding:22px 28px;color:#77756d;font-siz
 
 <script>
 const SUPABASE_URL = 'https://uvvxtbfwfnsirpkoaqqh.supabase.co';
-const SUPABASE_ANON_KEY = 'PASTE_YOUR_SB_PUBLISHABLE_KEY_HERE';
+const SUPABASE_ANON_KEY = 'sb_publishable_KsFULettpvL_3-BI_wzgMg_RIEmuLr4';
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 const languageNames={'Modern Gates':'නවීන ගේට්ටු','Window Grills':'ජනෙල් ග්‍රිල්','Balcony Railings':'බැල්කනි අත්වැට','Stair Railings':'පඩිපෙළ අත්වැට','Decorative Gates':'අලංකාර ගේට්ටු'};
@@ -180,7 +180,6 @@ document.getElementById('logoutBtn').addEventListener('click',async()=>{
 });
 
 async function checkAuth(){
-  if(SUPABASE_ANON_KEY.startsWith('PASTE_'))return;
   const {data:{session}}=await supabaseClient.auth.getSession();
   updateAdminUI(!!session);
 }
@@ -215,7 +214,6 @@ function renderCard(item){
 }
 
 async function loadProjects(){
-  if(SUPABASE_ANON_KEY.startsWith('PASTE_'))return;
   const {data,error}=await supabaseClient.from('projects').select('*').order('created_at',{ascending:true});
   if(!error && data){data.forEach(renderCard);}
 }
@@ -225,7 +223,6 @@ document.getElementById('upload').addEventListener('click',async()=>{
   const category=document.getElementById('category').value;
   const titleInput=document.getElementById('projectTitle').value.trim();
 
-  if(SUPABASE_ANON_KEY.startsWith('PASTE_')){statusEl.textContent='Add your Supabase publishable key first.';return;}
   if(!f){statusEl.textContent=currentLanguage==='si'?'කරුණාකර ඡායාරූපයක් තෝරන්න.':'Please choose a photo.';return;}
   if(!f.type.startsWith('image/')){statusEl.textContent=currentLanguage==='si'?'කරුණාකර රූප ගොනුවක් තෝරන්න.':'Please select an image file.';return;}
 
