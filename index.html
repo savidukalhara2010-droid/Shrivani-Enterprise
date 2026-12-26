@@ -1,434 +1,268 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Srivani Enterprise | Gates, Grills & Iron Works</title>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<style>
-:root{--bg:#101010;--panel:#191919;--gold:#d8ad62;--text:#f5f1e9;--muted:#aaa39a;--line:#34302a}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans","Noto Sans Sinhala",sans-serif;line-height:1.65}
-body.si{font-family:"Noto Sans Sinhala","IBM Plex Sans",sans-serif}
-a{color:inherit;text-decoration:none}
-.wrap{width:min(1120px,92%);margin:auto}
-header{position:sticky;top:0;z-index:10;background:#101010ed;border-bottom:1px solid var(--line)}
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
-.brand{font-size:20px;font-weight:700}
-.brand span{color:var(--gold)}
-nav{display:flex;gap:22px;font-size:14px;color:#ddd}
-nav a:hover{color:var(--gold)}
-.navright{display:flex;gap:10px;align-items:center}
-.lang,.btn{border:1px solid var(--gold);background:transparent;color:var(--gold);padding:9px 14px;border-radius:5px;cursor:pointer;font:inherit;font-size:13px}
-.btn.primary{background:var(--gold);color:#17120a;font-weight:700}
-.btn:hover,.lang:hover{background:#f0cf91;color:#17120a}
-.hero{padding:105px 0 95px;background:radial-gradient(ellipse at 80% 20%,#59432355,transparent 40%),linear-gradient(120deg,#111,#191714)}
-.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px;font-weight:700}
-h1{font-size:clamp(38px,6vw,70px);line-height:1.08;max-width:800px;margin:18px 0}
-.hero p{max-width:620px;color:#c3bdb4;font-size:18px}
-.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
-.section{padding:78px 0}
-.section-head{text-align:center;margin-bottom:38px}
-h2{font-size:clamp(28px,4vw,40px);margin:8px 0 12px}
-.section-head p,.muted{color:var(--muted)}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.service,.aboutbox,.contactbox,.adminbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:25px}
-.service .num{color:var(--gold);font-size:13px}
-.service h3{margin:12px 0 7px}
-.service p,.aboutbox p,.contactbox p{color:var(--muted)}
-.aboutgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}
-.gallery-tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:25px}
-.filter{border:1px solid var(--line);background:var(--panel);color:#ddd;padding:8px 15px;border-radius:30px;cursor:pointer}
-.filter.active{background:var(--gold);color:#16120b}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.photo{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden}
-.photo img{width:100%;height:250px;object-fit:cover;display:block}
-.photo .caption{padding:12px 14px;color:#ddd}
-.photo .delete{position:absolute;right:9px;top:9px;background:#9e302b;color:white;border:0;border-radius:4px;padding:7px 10px;cursor:pointer;display:none}
-.admin-on .photo .delete{display:block}
-.empty{grid-column:1/-1;text-align:center;padding:45px 15px;border:1px dashed #514633;border-radius:8px;color:var(--muted)}
-.contactgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);text-align:center}
-.adminbox{max-width:720px;margin:25px auto 0}
-.adminbox h3{color:var(--gold)}
-.admin-row{display:flex;gap:10px;flex-wrap:wrap}
-.admin-row input,.admin-row select{flex:1;min-width:170px;background:#101010;color:white;border:1px solid #514633;border-radius:5px;padding:11px;font:inherit}
-.admin-status{font-size:13px;color:var(--muted);margin:10px 0}
-.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
-.hidden{display:none!important}
-.notice{font-size:12px;color:#bdb4a7;margin-top:12px}
-.si-text{display:none}
-body.si .en-text{display:none}
-body.si .si-text{display:inline}
-@media(max-width:760px){
-nav{display:none}
-.grid,.gallery{grid-template-columns:1fr 1fr}
-.aboutgrid,.contactgrid{grid-template-columns:1fr}
-.hero{padding:75px 0}
-.gallery .photo img{height:190px}
-}
-@media(max-width:480px){
-.grid,.gallery{grid-template-columns:1fr}
-.brand{font-size:17px}
-.hero p{font-size:16px}
-}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111111" />
+  <title>Srivani Enterprise Sri Lanka | Custom Gates, Grills & Railings</title>
+  <meta name="description" content="Srivani Enterprise creates custom iron gates, window grills, balcony railings and stair railings in Sri Lanka. Explore our work and contact us for inquiries." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://savidukalhara2010-droid.github.io/Shrivani-Enterprise/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Srivani Enterprise Sri Lanka | Gates, Grills & Railings" />
+  <meta property="og:description" content="Custom iron gates, window grills, balcony railings and stair railings by Srivani Enterprise, Sri Lanka." />
+  <meta property="og:url" content="https://savidukalhara2010-droid.github.io/Shrivani-Enterprise/" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Srivani Enterprise Sri Lanka | Gates, Grills & Railings" />
+  <meta name="twitter:description" content="Custom iron gates, window grills, balcony railings and stair railings in Sri Lanka." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Noto+Sans+Sinhala:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root{--bg:#101010;--panel:#191919;--panel2:#202020;--gold:#d8ad62;--gold2:#f0cf91;--text:#f5f1e9;--muted:#aaa39a;--line:#34302a}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans","Noto Sans Sinhala",sans-serif;line-height:1.65}
+    body.si{font-family:"Noto Sans Sinhala","IBM Plex Sans",sans-serif}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#101010ed;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+    .nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+    .brand{font-size:20px;font-weight:700;letter-spacing:.5px}.brand span{color:var(--gold)}
+    nav{display:flex;gap:22px;align-items:center;font-size:14px;color:#ddd}nav a:hover{color:var(--gold)}
+    .navright{display:flex;gap:10px;align-items:center}.lang,.btn{border:1px solid var(--gold);background:transparent;color:var(--gold);padding:9px 14px;border-radius:5px;cursor:pointer;font:inherit;font-size:13px}
+    .btn.primary{background:var(--gold);color:#17120a;font-weight:700}.btn:hover,.lang:hover{background:var(--gold2);color:#17120a}
+    .hero{padding:105px 0 95px;background:radial-gradient(ellipse at 80% 20%,#59432355,transparent 40%),linear-gradient(120deg,#111,#191714)}
+    .eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:3px;font-size:12px;font-weight:700}
+    h1{font-size:clamp(38px,6vw,70px);line-height:1.08;max-width:800px;margin:18px 0}.hero p{max-width:620px;color:#c3bdb4;font-size:18px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.section{padding:78px 0}.section-head{text-align:center;margin-bottom:38px}
+    h2{font-size:clamp(28px,4vw,40px);margin:8px 0 12px}.section-head p,.muted{color:var(--muted)}
+    .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service,.aboutbox,.contactbox,.adminbox{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:25px}
+    .service .num{color:var(--gold);font-size:13px;letter-spacing:2px}.service h3{margin:12px 0 7px}.service p{color:var(--muted);margin:0}
+    .aboutgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.aboutbox{padding:34px}.aboutbox p{color:var(--muted)}
+    .gallery-tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:25px}.filter{border:1px solid var(--line);background:var(--panel);color:#ddd;padding:8px 15px;border-radius:30px;cursor:pointer}.filter.active{background:var(--gold);color:#16120b;border-color:var(--gold)}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.photo{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:8px;overflow:hidden;min-height:210px}.photo img{width:100%;height:250px;object-fit:cover;display:block}.photo .caption{padding:12px 14px;color:#ddd;font-size:14px}.photo .delete{position:absolute;right:9px;top:9px;background:#9e302b;color:white;border:0;border-radius:4px;padding:7px 10px;cursor:pointer;display:none}.admin-on .photo .delete{display:block}
+    .empty{grid-column:1/-1;text-align:center;padding:45px 15px;border:1px dashed #514633;border-radius:8px;color:var(--muted)}
+    .contactgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.contactbox p{color:var(--muted)}.contactbox strong{color:var(--gold)}
+    footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px;text-align:center}
+    .adminbox{max-width:720px;margin:25px auto 0}.adminbox h3{margin-top:0;color:var(--gold)}.admin-row{display:flex;gap:10px;flex-wrap:wrap}.admin-row input,.admin-row select{flex:1;min-width:170px;background:#101010;color:white;border:1px solid #514633;border-radius:5px;padding:11px;font:inherit}
+    .admin-status{font-size:13px;color:var(--muted);margin:10px 0}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.hidden{display:none!important}
+    .notice{font-size:12px;color:#bdb4a7;margin-top:12px}.si-text{display:none}body.si .en-text{display:none}body.si .si-text{display:inline}
+    @media(max-width:760px){nav{display:none}.grid,.gallery{grid-template-columns:1fr 1fr}.aboutgrid,.contactgrid{grid-template-columns:1fr}.hero{padding:75px 0}.gallery .photo img{height:190px}}
+    @media(max-width:480px){.grid,.gallery{grid-template-columns:1fr}.brand{font-size:17px}.hero p{font-size:16px}}
+  </style>
 </head>
-
 <body>
-
-<header>
-<div class="wrap nav">
-<a class="brand" href="#">SRIVANI <span>ENTERPRISE</span></a>
-<nav>
-<a href="#home">Home</a>
-<a href="#services">Services</a>
-<a href="#about">About</a>
-<a href="#gallery">Gallery</a>
-<a href="#contact">Contact</a>
-</nav>
-<div class="navright">
-<button class="lang" id="langBtn">සිංහල</button>
-<a class="btn" href="#admin">Admin</a>
-</div>
-</div>
-</header>
+<header><div class="wrap nav">
+  <a class="brand" href="#">SRIVANI <span>ENTERPRISE</span></a>
+  <nav><a href="#home">Home</a><a href="#services">Services</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav>
+  <div class="navright"><button class="lang" id="langBtn">සිංහල</button><a class="btn" href="#admin">Admin</a></div>
+</div></header>
 
 <main>
+<section class="hero" id="home"><div class="wrap">
+  <div class="eyebrow">Quality • Strength • Craftsmanship</div>
+  <h1><span class="en-text">Beautiful Iron Work.<br><span style="color:var(--gold)">Built to Last.</span></span><span class="si-text">අලංකාර යකඩ නිර්මාණ.<br><span style="color:var(--gold)">දිගුකල් පවතින නිමාව.</span></span></h1>
+  <p><span class="en-text">Custom gates, grills, balcony railings and stair railings crafted with care for your home and business.</span><span class="si-text">ඔබගේ නිවසට සහ ව්‍යාපාරයට ගැළපෙන ගේට්ටු, ග්‍රිල්, අත් වැට සහ පඩිපෙළ අත් වැට උසස් නිමාවකින්.</span></p>
+  <div class="actions"><a class="btn primary" href="#gallery">View Our Work</a><a class="btn" href="https://wa.me/94779142350" target="_blank" rel="noopener">WhatsApp Us</a></div>
+</div></section>
 
-<section class="hero" id="home">
-<div class="wrap">
-<div class="eyebrow">Quality • Strength • Craftsmanship</div>
-<h1>
-<span class="en-text">Beautiful Iron Work.<br><span style="color:var(--gold)">Built to Last.</span></span>
-<span class="si-text">අලංකාර යකඩ නිර්මාණ.<br><span style="color:var(--gold)">දිගුකල් පවතින නිමාව.</span></span>
-</h1>
-<p>
-<span class="en-text">Custom gates, grills, balcony railings and stair railings crafted with care for your home and business.</span>
-<span class="si-text">ඔබගේ නිවසට සහ ව්‍යාපාරයට ගැළපෙන ගේට්ටු, ග්‍රිල්, අත් වැට සහ පඩිපෙළ අත් වැට උසස් නිමාවකින්.</span>
-</p>
-<div class="actions">
-<a class="btn primary" href="#gallery">View Our Work</a>
-<a class="btn" href="https://wa.me/94779142350" target="_blank">WhatsApp Us</a>
-</div>
-</div>
-</section>
+<section class="section" id="services"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">What We Do</div><h2><span class="en-text">Our Services</span><span class="si-text">අපගේ සේවාවන්</span></h2><p>Custom-made iron work to suit your space.</p></div>
+  <div class="grid">
+    <article class="service"><div class="num">01 / GATES</div><h3>Gates</h3><p>Strong and stylish entrance gates made to measure.</p></article>
+    <article class="service"><div class="num">02 / GRILLS</div><h3>Window Grills</h3><p>Decorative and durable grills for added protection.</p></article>
+    <article class="service"><div class="num">03 / RAILINGS</div><h3>Balcony & Stair Railings</h3><p>Neat finishing for balconies, stairs and outdoor spaces.</p></article>
+  </div>
+</div></section>
 
-<section class="section" id="services">
-<div class="wrap">
-<div class="section-head">
-<div class="eyebrow">What We Do</div>
-<h2>Our Services</h2>
-<p>Custom-made iron work to suit your space.</p>
-</div>
-<div class="grid">
-<article class="service"><div class="num">01 / GATES</div><h3>Gates</h3><p>Strong and stylish entrance gates made to measure.</p></article>
-<article class="service"><div class="num">02 / GRILLS</div><h3>Window Grills</h3><p>Decorative and durable grills for added protection.</p></article>
-<article class="service"><div class="num">03 / RAILINGS</div><h3>Balcony & Stair Railings</h3><p>Neat finishing for balconies, stairs and outdoor spaces.</p></article>
-</div>
-</div>
-</section>
+<section class="section" id="about" style="background:#151515"><div class="wrap aboutgrid">
+  <div><div class="eyebrow">About Srivani Enterprise</div><h2><span class="en-text">Crafted with care, made for you.</span><span class="si-text">ඔබ වෙනුවෙන් සැලකිල්ලෙන් නිමවන නිර්මාණ.</span></h2></div>
+  <div class="aboutbox"><p>We focus on practical designs, reliable workmanship and a clean finish. Contact us to discuss your required design and measurements.</p><p>ඔබට අවශ්‍ය සැලසුම සහ මිනුම් පිළිබඳව කතා කිරීමට අප අමතන්න.</p></div>
+</div></section>
 
-<section class="section" id="about" style="background:#151515">
-<div class="wrap aboutgrid">
-<div>
-<div class="eyebrow">About Srivani Enterprise</div>
-<h2>Crafted with care, made for you.</h2>
-</div>
-<div class="aboutbox">
-<p>We focus on practical designs, reliable workmanship and a clean finish. Contact us to discuss your required design and measurements.</p>
-<p>ඔබට අවශ්‍ය සැලසුම සහ මිනුම් පිළිබඳව කතා කිරීමට අප අමතන්න.</p>
-</div>
-</div>
-</section>
+<section class="section" id="gallery"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Our Projects</div><h2>Photo Gallery</h2><p>Explore our completed gates, grills and railing work.</p></div>
+  <div class="gallery-tools"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="gates">Gates</button><button class="filter" data-filter="grills">Grills</button><button class="filter" data-filter="railings">Railings</button></div>
+  <div class="gallery" id="galleryGrid"><div class="empty">Gallery photos will appear here.</div></div>
+</div></section>
 
-<section class="section" id="gallery">
-<div class="wrap">
-<div class="section-head">
-<div class="eyebrow">Our Projects</div>
-<h2>Photo Gallery</h2>
-<p>Explore our completed gates, grills and railing work.</p>
-</div>
-<div class="gallery-tools">
-<button class="filter active" data-filter="all">All</button>
-<button class="filter" data-filter="gates">Gates</button>
-<button class="filter" data-filter="grills">Grills</button>
-<button class="filter" data-filter="railings">Railings</button>
-</div>
-<div class="gallery" id="galleryGrid">
-<div class="empty">Gallery photos will appear here.</div>
-</div>
-</div>
-</section>
+<section class="section" id="contact" style="background:#151515"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Get in Touch</div><h2>Contact Us</h2><p>Tell us about the work you need.</p></div>
+  <div class="contactgrid">
+    <div class="contactbox"><h3>Srivani Enterprise</h3><p>Gates • Grills • Balcony Railings • Stair Railings</p><p>Phone: <strong>+94 77 471 8796</strong></p><p>WhatsApp: <a href="https://wa.me/94779142350"><strong>Chat with us</strong></a></p></div>
+    <div class="contactbox"><h3>Request a quotation</h3><p>Send us your design idea, measurements and location through WhatsApp.</p><a class="btn primary" href="https://wa.me/94779142350?text=Hello%20Srivani%20Enterprise%2C%20I%20would%20like%20a%20quotation." target="_blank" rel="noopener">Send an Enquiry</a></div>
+  </div>
+</div></section>
 
-<section class="section" id="contact" style="background:#151515">
-<div class="wrap">
-<div class="section-head">
-<div class="eyebrow">Get in Touch</div>
-<h2>Contact Us</h2>
-<p>Tell us about the work you need.</p>
-</div>
-<div class="contactgrid">
-<div class="contactbox">
-<h3>Srivani Enterprise</h3>
-<p>Gates • Grills • Balcony Railings • Stair Railings</p>
-<p>Phone: <strong>+94 77 471 8796</strong></p>
-<p>WhatsApp: <a href="https://wa.me/94779142350"><strong>Chat with us</strong></a></p>
-</div>
-<div class="contactbox">
-<h3>Request a quotation</h3>
-<p>Send us your design idea, measurements and location through WhatsApp.</p>
-<a class="btn primary" href="https://wa.me/94779142350" target="_blank">Send an Enquiry</a>
-</div>
-</div>
-</div>
-</section>
-
-<section class="section" id="admin">
-<div class="wrap">
-<div class="section-head">
-<div class="eyebrow">Private Area</div>
-<h2>Admin Panel</h2>
-<p>Sign in to manage the public photo gallery.</p>
-</div>
-
-<div class="adminbox">
-<div id="loginPanel">
-<h3>Admin Login</h3>
-<div class="admin-row">
-<input id="email" type="email" placeholder="Admin email">
-<input id="password" type="password" placeholder="Password">
-</div>
-<div class="admin-actions">
-<button class="btn primary" id="loginBtn">Login</button>
-</div>
-</div>
-
-<div id="managePanel" class="hidden">
-<h3>Upload a Gallery Photo</h3>
-<div class="admin-row">
-<input id="photoTitle" type="text" placeholder="Photo title (optional)">
-<select id="photoCategory">
-<option value="gates">Gates</option>
-<option value="grills">Grills</option>
-<option value="railings">Railings</option>
-</select>
-</div>
-<div class="admin-row" style="margin-top:10px">
-<input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp">
-</div>
-<div class="admin-actions">
-<button class="btn primary" id="uploadBtn">Upload Photo</button>
-<button class="btn" id="logoutBtn">Logout</button>
-</div>
-</div>
-
-<div class="admin-status" id="adminStatus">Checking connection…</div>
-<div class="notice">Never share your password or Supabase secret/service-role key.</div>
-</div>
-</div>
-</section>
-
+<section class="section" id="admin"><div class="wrap">
+  <div class="section-head"><div class="eyebrow">Private Area</div><h2>Admin Panel</h2><p>Sign in to manage the public photo gallery.</p></div>
+  <div class="adminbox">
+    <div id="loginPanel">
+      <h3>Admin Login</h3>
+      <div class="admin-row"><input id="email" type="email" autocomplete="username" placeholder="Admin email"><input id="password" type="password" autocomplete="current-password" placeholder="Password"></div>
+      <div class="admin-actions"><button class="btn primary" id="loginBtn">Login</button></div>
+    </div>
+    <div id="managePanel" class="hidden">
+      <h3>Upload a Gallery Photo</h3>
+      <div class="admin-row"><input id="photoTitle" type="text" placeholder="Photo title (optional)"><select id="photoCategory"><option value="gates">Gates</option><option value="grills">Grills</option><option value="railings">Railings</option></select></div>
+      <div class="admin-row" style="margin-top:10px"><input id="photoFile" type="file" accept="image/jpeg,image/png,image/webp"></div>
+      <div class="admin-actions"><button class="btn primary" id="uploadBtn">Upload Photo</button><button class="btn" id="logoutBtn">Logout</button></div>
+    </div>
+    <div class="admin-status" id="adminStatus" role="status">Checking connection…</div>
+    <div class="notice">Admin access is restricted to the configured admin account. Do not share your password or publish any Supabase secret/service-role key.</div>
+  </div>
+</div></section>
 </main>
-
-<footer>
-© <span id="year"></span> Srivani Enterprise. All rights reserved.
-</footer>
+<footer><div class="wrap">© <span id="year"></span> Srivani Enterprise. All rights reserved.</div></footer>
 
 <script>
-const SUPABASE_URL = "https://uvvxtbfwfnsirpkoaqqh.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_KsFULettpvL_3-BI_wzgMg_RIEmuLr4";
-const ADMIN_EMAIL = "savidukalhara2010@gmail.com";
-const BUCKET = "gallery";
-const TABLE = "gallery_photos";
+  // Supabase project settings (publishable key is intended for browser use).
+  const SUPABASE_URL = "https://uvvxtbfwfnsirpkoaqqh.supabase.co";
+  const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_KsFULettpvL_3-BI_wzgMg_RIEmuLr4";
+  const ADMIN_EMAIL = "savidukalhara2010@gmail.com";
+  const BUCKET = "gallery";
+  const TABLE = "gallery_photos";
 
-const { createClient } = window.supabase;
-const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-const $ = id => document.getElementById(id);
+  const { createClient } = window.supabase;
+  const db = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  const $ = (id) => document.getElementById(id);
+  let activeFilter = "all";
+  let currentPhotos = [];
 
-let activeFilter = "all";
-let currentPhotos = [];
+  $("year").textContent = new Date().getFullYear();
 
-$("year").textContent = new Date().getFullYear();
+  $("langBtn").addEventListener("click", () => {
+    document.body.classList.toggle("si");
+    $("langBtn").textContent = document.body.classList.contains("si") ? "English" : "සිංහල";
+  });
 
-$("langBtn").addEventListener("click", () => {
-document.body.classList.toggle("si");
-$("langBtn").textContent = document.body.classList.contains("si") ? "English" : "සිංහල";
-});
+  function status(message, isError=false) {
+    $("adminStatus").textContent = message;
+    $("adminStatus").style.color = isError ? "#ff938d" : "#c9bda9";
+  }
 
-function status(message, isError=false) {
-$("adminStatus").textContent = message;
-$("adminStatus").style.color = isError ? "#ff938d" : "#c9bda9";
-}
+  function safeText(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
 
-function safeText(value) {
-return String(value ?? "").replace(/[&<>"']/g, c => ({
-'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
-}[c]));
-}
+  async function refreshSessionUI() {
+    const { data: { session } } = await db.auth.getSession();
+    const isAdmin = !!session && session.user.email?.toLowerCase() === ADMIN_EMAIL;
+    $("loginPanel").classList.toggle("hidden", isAdmin);
+    $("managePanel").classList.toggle("hidden", !isAdmin);
+    document.body.classList.toggle("admin-on", isAdmin);
+    if (session && !isAdmin) {
+      await db.auth.signOut();
+      status("This account is not authorized as the gallery administrator.", true);
+    } else {
+      status(isAdmin ? "Logged in as " + ADMIN_EMAIL : "Please sign in with the administrator account.");
+    }
+  }
 
-async function refreshSessionUI() {
-const { data: { session } } = await db.auth.getSession();
-const isAdmin = !!session && session.user.email?.toLowerCase() === ADMIN_EMAIL;
+  async function loadGallery() {
+    const { data, error } = await db.from(TABLE).select("id,title,category,storage_path,created_at").order("created_at", {ascending:false});
+    if (error) {
+      $("galleryGrid").innerHTML = '<div class="empty">Gallery is not configured yet. Please run the supplied Supabase SQL setup.</div>';
+      return;
+    }
+    currentPhotos = data || [];
+    renderGallery();
+  }
 
-$("loginPanel").classList.toggle("hidden", isAdmin);
-$("managePanel").classList.toggle("hidden", !isAdmin);
-document.body.classList.toggle("admin-on", isAdmin);
+  function renderGallery() {
+    const grid = $("galleryGrid");
+    const filtered = activeFilter === "all" ? currentPhotos : currentPhotos.filter(p => p.category === activeFilter);
+    if (!filtered.length) {
+      grid.innerHTML = '<div class="empty">No photos have been uploaded yet.</div>';
+      return;
+    }
+    grid.innerHTML = filtered.map(photo => {
+      const { data } = db.storage.from(BUCKET).getPublicUrl(photo.storage_path);
+      return `<article class="photo">
+        <img src="${safeText(data.publicUrl)}" alt="${safeText(photo.title || photo.category)}" loading="lazy">
+        <div class="caption">${safeText(photo.title || photo.category)}</div>
+        <button class="delete" data-delete="${safeText(photo.id)}" aria-label="Delete photo">Delete</button>
+      </article>`;
+    }).join("");
+    grid.querySelectorAll("[data-delete]").forEach(btn => btn.addEventListener("click", () => deletePhoto(btn.dataset.delete)));
+  }
 
-if (session && !isAdmin) {
-await db.auth.signOut();
-status("This account is not authorized.", true);
-} else {
-status(isAdmin ? "Logged in as " + ADMIN_EMAIL : "Please sign in with the administrator account.");
-}
-}
+  document.querySelectorAll(".filter").forEach(btn => btn.addEventListener("click", () => {
+    document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    renderGallery();
+  }));
 
-async function loadGallery() {
-const { data, error } = await db.from(TABLE)
-.select("id,title,category,storage_path,created_at")
-.order("created_at", {ascending:false});
+  $("loginBtn").addEventListener("click", async () => {
+    const email = $("email").value.trim().toLowerCase();
+    const password = $("password").value;
+    if (!email || !password) return status("Enter your admin email and password.", true);
+    if (email !== ADMIN_EMAIL) return status("Use the configured administrator email.", true);
+    $("loginBtn").disabled = true;
+    const { error } = await db.auth.signInWithPassword({ email, password });
+    $("loginBtn").disabled = false;
+    if (error) return status(error.message, true);
+    $("password").value = "";
+    await refreshSessionUI();
+  });
 
-if (error) {
-$("galleryGrid").innerHTML = '<div class="empty">Gallery setup error. Check Supabase SQL setup.</div>';
-return;
-}
+  $("logoutBtn").addEventListener("click", async () => {
+    await db.auth.signOut();
+    await refreshSessionUI();
+  });
 
-currentPhotos = data || [];
-renderGallery();
-}
+  $("uploadBtn").addEventListener("click", async () => {
+    const file = $("photoFile").files[0];
+    if (!file) return status("Choose an image first.", true);
+    if (!["image/jpeg","image/png","image/webp"].includes(file.type)) return status("Please choose a JPG, PNG or WebP image.", true);
+    if (file.size > 8 * 1024 * 1024) return status("Image must be 8 MB or smaller.", true);
+    const { data: { session } } = await db.auth.getSession();
+    if (!session || session.user.email?.toLowerCase() !== ADMIN_EMAIL) return status("Please log in as the administrator.", true);
+    $("uploadBtn").disabled = true;
+    status("Uploading photo…");
+    const extension = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
+    const path = `${Date.now()}-${crypto.randomUUID()}.${extension}`;
+    const { error: uploadError } = await db.storage.from(BUCKET).upload(path, file, { cacheControl:"3600", upsert:false, contentType:file.type });
+    if (uploadError) {
+      $("uploadBtn").disabled = false;
+      return status(uploadError.message, true);
+    }
+    const { error: insertError } = await db.from(TABLE).insert({
+      title: $("photoTitle").value.trim() || file.name,
+      category: $("photoCategory").value,
+      storage_path: path
+    });
+    if (insertError) {
+      await db.storage.from(BUCKET).remove([path]);
+      $("uploadBtn").disabled = false;
+      return status(insertError.message, true);
+    }
+    $("photoFile").value = "";
+    $("photoTitle").value = "";
+    $("uploadBtn").disabled = false;
+    status("Photo uploaded successfully.");
+    await loadGallery();
+  });
 
-function renderGallery() {
-const grid = $("galleryGrid");
-const filtered = activeFilter === "all"
-? currentPhotos
-: currentPhotos.filter(p => p.category === activeFilter);
+  async function deletePhoto(id) {
+    if (!confirm("Delete this gallery photo?")) return;
+    const photo = currentPhotos.find(p => p.id === id);
+    if (!photo) return;
+    const { error: rowError } = await db.from(TABLE).delete().eq("id", id);
+    if (rowError) return status(rowError.message, true);
+    const { error: fileError } = await db.storage.from(BUCKET).remove([photo.storage_path]);
+    if (fileError) status("Photo record deleted, but storage file could not be removed: " + fileError.message, true);
+    await loadGallery();
+  }
 
-if (!filtered.length) {
-grid.innerHTML = '<div class="empty">No photos have been uploaded yet.</div>';
-return;
-}
+  db.auth.onAuthStateChange(() => {
+    setTimeout(refreshSessionUI, 0);
+  });
 
-grid.innerHTML = filtered.map(photo => {
-const { data } = db.storage.from(BUCKET).getPublicUrl(photo.storage_path);
-return `<article class="photo">
-<img src="${safeText(data.publicUrl)}" alt="${safeText(photo.title || photo.category)}" loading="lazy">
-<div class="caption">${safeText(photo.title || photo.category)}</div>
-<button class="delete" data-delete="${safeText(photo.id)}">Delete</button>
-</article>`;
-}).join("");
-
-grid.querySelectorAll("[data-delete]").forEach(btn => {
-btn.addEventListener("click", () => deletePhoto(btn.dataset.delete));
-});
-}
-
-document.querySelectorAll(".filter").forEach(btn => {
-btn.addEventListener("click", () => {
-document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
-btn.classList.add("active");
-activeFilter = btn.dataset.filter;
-renderGallery();
-});
-});
-
-$("loginBtn").addEventListener("click", async () => {
-const email = $("email").value.trim().toLowerCase();
-const password = $("password").value;
-
-if (!email || !password) return status("Enter your email and password.", true);
-if (email !== ADMIN_EMAIL) return status("Use the configured admin email.", true);
-
-$("loginBtn").disabled = true;
-const { error } = await db.auth.signInWithPassword({ email, password });
-$("loginBtn").disabled = false;
-
-if (error) return status(error.message, true);
-
-$("password").value = "";
-await refreshSessionUI();
-});
-
-$("logoutBtn").addEventListener("click", async () => {
-await db.auth.signOut();
-await refreshSessionUI();
-});
-
-$("uploadBtn").addEventListener("click", async () => {
-const file = $("photoFile").files[0];
-
-if (!file) return status("Choose an image first.", true);
-if (!["image/jpeg","image/png","image/webp"].includes(file.type))
-return status("Choose JPG, PNG or WebP.", true);
-if (file.size > 8 * 1024 * 1024)
-return status("Image must be 8 MB or smaller.", true);
-
-const { data: { session } } = await db.auth.getSession();
-
-if (!session || session.user.email?.toLowerCase() !== ADMIN_EMAIL)
-return status("Please log in as administrator.", true);
-
-$("uploadBtn").disabled = true;
-status("Uploading photo…");
-
-const extension = file.name.split(".").pop().toLowerCase().replace(/[^a-z0-9]/g, "") || "jpg";
-const path = `${Date.now()}-${crypto.randomUUID()}.${extension}`;
-
-const { error: uploadError } = await db.storage.from(BUCKET).upload(
-path, file,
-{ cacheControl:"3600", upsert:false, contentType:file.type }
-);
-
-if (uploadError) {
-$("uploadBtn").disabled = false;
-return status(uploadError.message, true);
-}
-
-const { error: insertError } = await db.from(TABLE).insert({
-title: $("photoTitle").value.trim() || file.name,
-category: $("photoCategory").value,
-storage_path: path
-});
-
-if (insertError) {
-await db.storage.from(BUCKET).remove([path]);
-$("uploadBtn").disabled = false;
-return status(insertError.message, true);
-}
-
-$("photoFile").value = "";
-$("photoTitle").value = "";
-$("uploadBtn").disabled = false;
-status("Photo uploaded successfully.");
-await loadGallery();
-});
-
-async function deletePhoto(id) {
-if (!confirm("Delete this gallery photo?")) return;
-
-const photo = currentPhotos.find(p => p.id === id);
-if (!photo) return;
-
-const { error: rowError } = await db.from(TABLE).delete().eq("id", id);
-if (rowError) return status(rowError.message, true);
-
-const { error: fileError } = await db.storage.from(BUCKET).remove([photo.storage_path]);
-if (fileError) status(fileError.message, true);
-
-await loadGallery();
-}
-
-db.auth.onAuthStateChange(() => {
-setTimeout(refreshSessionUI, 0);
-});
-
-(async function init() {
-await refreshSessionUI();
-await loadGallery();
-})();
+  (async function init() {
+    await refreshSessionUI();
+    await loadGallery();
+  })();
 </script>
-
 </body>
 </html>
